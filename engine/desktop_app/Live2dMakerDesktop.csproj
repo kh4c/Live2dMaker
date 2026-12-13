@@ -1,0 +1,55 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net9.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+
+    <!-- Single-file self-contained Windows x64 defaults (overridable via CLI -p:...) -->
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <SelfContained>true</SelfContained>
+    <PublishSingleFile>true</PublishSingleFile>
+    <!-- CRITICAL: Never extract native DLLs into %TEMP%\.net\ at host startup (prevents 0x800080a0 in Low-IL folders!).
+         WebView2Loader.dll is embedded as a managed resource and extracted into ResolveWritableDataDir() at runtime. -->
+    <IncludeNativeLibrariesForSelfExtract>false</IncludeNativeLibrariesForSelfExtract>
+    <WebView2NeverCopyLoaderDllToOutputDirectory>true</WebView2NeverCopyLoaderDllToOutputDirectory>
+    <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
+    <DebugType>none</DebugType>
+    <DebugSymbols>false</DebugSymbols>
+
+    <Product>Live2dMaker Desktop Studio</Product>
+    <Company>Live2dMaker</Company>
+    <Version>1.0.0</Version>
+    <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(CustomAppIcon)' != '' and Exists('$(CustomAppIcon)')">
+    <ApplicationIcon>$(CustomAppIcon)</ApplicationIcon>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.2903.40" GeneratePathProperty="true" />
+  </ItemGroup>
+
+  <!-- Embed win-x64 WebView2Loader.dll as a managed resource so singlefilehost NEVER touches %TEMP%\.net\ -->
+  <ItemGroup Condition="'$(PkgMicrosoft_Web_WebView2)' != '' and Exists('$(PkgMicrosoft_Web_WebView2)\runtimes\win-x64\native\WebView2Loader.dll')">
+    <EmbeddedResource Include="$(PkgMicrosoft_Web_WebView2)\runtimes\win-x64\native\WebView2Loader.dll"
+                      LogicalName="Live2dMakerDesktop.WebView2Loader.dll" />
+  </ItemGroup>
+
+  <!-- Strip any loose WebView2Loader.dll from publish outputs so the output stays a pure 1-file .exe with 0 NativeBinary bundle entries -->
+  <Target Name="StripWebView2LoaderFromPublish" AfterTargets="ComputeFilesToPublish">
+    <ItemGroup>
+      <ResolvedFileToPublish Remove="@(ResolvedFileToPublish)"
+                             Condition="'%(Filename)%(Extension)' == 'WebView2Loader.dll'" />
+    </ItemGroup>
+  </Target>
+
+  <!-- Optional: embed the model's standalone 4K Studio.html directly inside the single .exe -->
+  <ItemGroup Condition="'$(EmbeddedStudioHtml)' != '' and Exists('$(EmbeddedStudioHtml)')">
+    <EmbeddedResource Include="$(EmbeddedStudioHtml)" LogicalName="Live2dMakerDesktop.Studio.html" />
+  </ItemGroup>
+</Project>

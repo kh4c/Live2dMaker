@@ -1,0 +1,14 @@
+# Core Live2dMaker 4K Engine & Exporters
+Pillow>=10.0.0
+numpy>=1.24.0
+opencv-python>=4.8.0
+scipy>=1.11.0
+
+# Optional: Local 60fps MediaPipe 468-landmark + VBridger Webcam Server
+# mediapipe>=0.10.14
+
+# Optional: Automated Playwright Visual QA (Headless Chromium)
+# playwright>=1.45.0
+
+# Optional: Local CUDA GPU Hybrid `see-through` V3 Backend
+# Install PyTorch CUDA + third_party/see-through dependencies per README.md

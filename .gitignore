@@ -1,0 +1,33 @@
+# Python caches & virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.pytest_cache/
+
+# Auto-downloaded runtime caches (e.g. MediaPipe face_landmarker.task)
+engine/.cache/
+
+# .NET Desktop Studio build artifacts
+engine/desktop_app/bin/
+engine/desktop_app/obj/
+
+# Generated user character projects (large 4K PNGs, 8K atlases, 100MB+ PSDs)
+# Local projects remain untouched on disk; create new ones under projects/<slug>/
+projects/*
+!projects/.gitkeep
+
+# Optional external GPU repos & model weights (e.g. shitagaki-lab/see-through)
+third_party/
+
+# Temporary, editor, and OS files
+*.tmp
+*.bak
+*.log
+.env
+.env.*
+.DS_Store
+Thumbs.db
+desktop.ini
