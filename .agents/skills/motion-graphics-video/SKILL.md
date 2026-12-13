@@ -105,6 +105,23 @@ When the user wants real AI-composed music (via Google AI Ultra on `https://www.
 
 ---
 
+## 3D. End-to-End Workflow Reels, True 1.0x Clip Pacing & Zero-Lag Hybrid HUD Capture
+
+1. **True `1.0x` Real-Time Smooth Embedded Clips (Never Speed Up or Drop FPS):**
+   - Never extract embedded video clips at low FPS (e.g., `fps=3`) or loop `Page.captureScreenshot` over live web pages (screenshot IPC overhead takes `300–550ms/call`, compressing `17–40s` of wall-clock animation into `3s` = `5–16x` choppy speed-up!).
+   - Extract source MP4 segments at true **`30fps`** (`150` frames for `5.0s`), step deterministic WebGL2 rig clips at **`2 x 1/60s = 1/30s`** per frame, and index every 30fps sequence inside a 60fps master strictly at **`Math.floor(localFrame / 2)`** (`1.00x` exact speed!).
+2. **Zero-Lag Hybrid WebGL2-in-HUD Capture (Windows Headless Chromium Fix):**
+   - In headless Chromium on Windows, `--use-angle=d3d11` freezes WebGL2 `<iframe>` compositing during `record_video_dir`, whereas omitting it falls back to SwiftShader CPU WebGL2 (`~220ms/frame` = `4–5 FPS` lag!).
+   - **Canonical Fix (`engine/capture_workflow_reel_assets.py`):** Pre-render deterministic 30fps transparent WebGL2 Live2D actor sequences first, block the heavy live Studio `<iframe>` during HUD recording (`page.route("**/Studio.html*", ...)`), play the pre-rendered frames on a `0.3ms` 2D `<canvas>` mounted directly inside `#liveActorSlot` (preserving exact CSS z-indexing under subtitles/alerts/hearts), and record with GPU-accelerated 2D Chromium (`~25–30` smooth FPS, zero lag).
+   - **Mandatory Post-Encode Motion & Smoothness Verification:** Measure pixel motion diffs (`> 10.0`) AND moving consecutive-frame ratio (`~25+` effective smooth FPS) directly on the rendered MP4 for all live-rig/HUD acts before delivery.
+3. **Workflow Showcase Storytelling Conventions (`engine/render_workflow_showcase_video.py`):**
+   - **Act 1 (3-Beat Auto-Rig Assembly):** (A) 4K Layer Peel Explosion -> (B) Magnetic 8-Layer Z-Order Snap Assembly (`Z-01..Z-08` pixel-aligned via `Studio.html` part visibility + live checklist) followed by a cyan laser scan revealing the **real silhouette-masked WebGL2 triangle deformer mesh (`drawWireGL`)** & exact-landmark (`rigToScreen`) 4-segment hair physics bones -> (C) zero-pixel-jump handoff into the live 30fps WebGL2 rig.
+   - **Act 3 (Showcase Video Clips):** Slice the **multi-expression cycling segment** (`HAPPY -> WIDE-EYED -> BLUSH -> HALF-CLOSED -> GLOOM -> MINI CHIBI`) for both `16:9` and `9:16`. Use clean neutral labels (`16:9 SHOWCASE VIDEO`, `9:16 VERTICAL SHOWCASE`) with ZERO `"BOOTH"` / `"YouTube PV"` marketing text unless explicitly building a BOOTH ad.
+   - **Act 4 (Pure Text-Free Transparent HUD Parts):** Strip all fake viewer chat messages, usernames, amounts, and dummy stream titles before capturing modular HUD components (`POP-LOGO TITLE`, `LACE TRIM`, `ALERT BANNER FRAME`, `PROGRESS BAR`, `16:9 ALPHA CUTOUT`, `CHAT BOX FRAME`) so only raw reusable UI parts explode over alpha checkerboards before snapping into the 4 themes.
+   - **Act 5 & Act 6:** Frame Act 5 cleanly as **`STREAM VIBE CHECK`** (demonstrating generated Live2D + generated HUD together), and close Act 6 with an **animated close-up portrait wink (`zoom=2.72`, `30fps`)** + sparkle burst — never a static PNG.
+
+---
+
 ## 4. Hard-Won Production Pitfalls & Mandatory Guardrails
 
 Avoid these 5 battle-tested bugs encountered during real 1080p60 showcase production:
@@ -191,4 +208,8 @@ python -u engine/render_celestial_vertical_video.py `
   --crest-style celestial_knot --layer-count 30 --headwear-label "Dragon Horns" `
   --out "projects/<slug>/export/<Showcase>/<Name>_Showcase_Instagram_9x16_1080x1920_60fps.mp4" `
   --storyboard "<scratch>/storyboard_9x16.png"
+
+# 8. End-to-End Live2dMaker Workflow Reel (3-Beat Rig Assembly + 1.0x Clips + Zero-Lag Stream Vibe Check + Portrait Wink)
+python -u engine/capture_workflow_reel_assets.py
+python -u engine/render_workflow_showcase_video.py
 ```

@@ -69,3 +69,11 @@ Use active voice as default. A CTA says exactly what happens when it is used: "S
 Treat failure and emptiness as moments for direction, not mood. Explain what went wrong and how to fix it, in the interface's voice rather than a person's. Errors don't apologize, and they are never vague about what happened. An empty screen is an invitation to act.
 
 Keep the tone conversational: plain verbs, sentence case, no filler, with tone matched to the brand and the audience. Let each written element do exactly one job.
+
+## Signature House Aesthetic — Japanese Anime Pop-Comic / Kawaii Neo-Brutalist Halftone
+
+When designing VTuber HUDs, stream tools, promo galleries, or bright anime game UIs, default to our cohesive house direction:
+- Open-canvas breathing room (minimal heavy boxes); `3–5px` rounded strokes in deep tinted character ink (never harsh pure `#000000`) with hard zero-blur offset sticker shadows (`5px 6px 0 <INK>`).
+- Animated Ben-Day halftone dot matrices, radial sunbursts, and angled diagonal color dividers derived strictly from the character's own palette.
+- Chunky rounded display type (`Fredoka`, `M PLUS Rounded 1c 900`, `Dela Gothic One`) with welded 4-layer pop-logo outlines (offset shadow -> thick white sticker rim -> dark ink outline -> alternating per-character color fill).
+- Character-motif edge trims (scalloped lace, candy-striped mascot gauges, dashed stitches, 4-point comic sparkles, zero Unicode emojis) and damped spring overshoot (`~1.12x`) paired with 12fps stepped comic accents.
