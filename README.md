@@ -18,7 +18,7 @@
 
 <br />
 
-**[Watch / Download Full 1080p60 Showcase Video with Beat-Synced Audio (37.4 MiB)](https://github.com/kh4c/Live2dMaker/releases/download/v1.0-showcase/Live2dMaker_Workflow_Showcase_1080p60.mp4)** · **[Release Page (`v1.0-showcase`)](https://github.com/kh4c/Live2dMaker/releases/tag/v1.0-showcase)**
+**[Watch / Download Full 1080p60 Showcase Video with Beat-Synced Audio (37.4 MiB)](https://github.com/kh4c/Live2dMaker/releases/download/v1.0-showcase/Live2dMaker_Workflow_Showcase_1080p60.mp4)** · **[Release Page (`v1.0-showcase`)](https://github.com/kh4c/Live2dMaker/releases/tag/v1.0-showcase)** · **[Try a Free Finished Model on BOOTH.pm (0 JPY)](https://ipo42.booth.pm/items/9366591)**
 
 </div>
 
@@ -83,7 +83,9 @@ Every rigged model automatically receives **12 curated `.exp3.json` expressions*
 
 ## Rigged 4K Character Examples (DeepSeekMaid & GPT Persona)
 
-Full-body 4K Live2D rigs built end-to-end with Live2dMaker — preserving full feet, flowing multi-layer hair, wings, horns, and tails across 3/4 head turns and all 12 built-in expressions:
+Full-body 4K Live2D rigs built end-to-end with Live2dMaker — preserving full feet, flowing multi-layer hair, wings, horns, and tails across 3/4 head turns and all 12 built-in expressions.
+
+> **Want to test a finished output yourself?** You can download the complete **DeepSeekMaid** 4K pack (`.exe` + offline 4K `_Studio.html` + 4K 29-layer `.psd` + 4-language PDF guide) for **free (0 JPY, optional donation only)** on BOOTH.pm: **[Download DeepSeekMaid Free Pack on BOOTH](https://ipo42.booth.pm/items/9366591)**
 
 <div align="center">
   <img src="docs/media/showcase_more_models.jpg" alt="DeepSeekMaid and Celestial Dragon (GPT Persona) 4K Live2D Examples" width="100%" />
