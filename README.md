@@ -2,13 +2,13 @@
 
 # Live2dMaker
 
-**Antigravity-Native 4K Live2D VTuber Studio — From 1 Single Image to a Ready-to-Stream VTuber Setup**
+**Antigravity + Nano Banana 3 4K Live2D VTuber Pipeline — From 1 Single Image to a Ready-to-Stream VTuber Setup**
 
-![4K Live2D VTuber Standard](https://img.shields.io/badge/Standard-4K_VTuber_Rig-3672FF?style=flat-square)
+![Antigravity + Nano Banana 3](https://img.shields.io/badge/Pipeline-Antigravity_%2B_Nano_Banana_3-3672FF?style=flat-square)
 ![WebGL2 60fps](https://img.shields.io/badge/Runtime-WebGL2_60fps-172352?style=flat-square)
 ![Zero-Admin Desktop App](https://img.shields.io/badge/Windows-.NET_9_Zero--Admin_.exe-3CE6FF?style=flat-square&labelColor=172352)
 ![4 Languages](https://img.shields.io/badge/UI-EN_%7C_JA_%7C_ZH_%7C_KO-FF6BA9?style=flat-square)
-![Zero External Image API Keys](https://img.shields.io/badge/Image_Gen-Zero_External_API_Keys-1E3A9E?style=flat-square)
+![MIT License](https://img.shields.io/badge/License-MIT-1E3A9E?style=flat-square)
 
 <br />
 
@@ -26,7 +26,13 @@
 
 ## What Is Live2dMaker?
 
-**Live2dMaker** is an end-to-end, chat-driven **Live2D VTuber creation pipeline** built to run natively inside **Antigravity**. Drop in a single character illustration (or start from a text idea/sketch), and the studio guides you through automated 4K part extraction, auto-rigging, browser-based painting and physics tuning, beat-synced showcase video rendering, and color-matched OBS streaming HUD generation — with **zero external image-generation API keys required**.
+**Live2dMaker** is an open-source (MIT), chat-driven **4K Live2D VTuber creation pipeline** built specifically around **Antigravity** (agent skills + live browser web preview) and **Nano Banana 3** (built-in image generation & surgical 4K chroma layer peeling). Drop in a single character illustration (or start from a text idea/sketch), and the pipeline walks you through automated 4K part extraction, auto-rigging, live chat/browser part editing and physics tuning, beat-synced showcase video rendering, and color-matched OBS streaming HUD generation — with **zero external image-generation API keys required**.
+
+> [!IMPORTANT]
+> **Pipeline Focus & Honest Format Disclosure (No `.moc3` Support)**
+> - **Built for Antigravity + Nano Banana 3:** This workflow is designed to run directly inside **Antigravity** using its built-in **Nano Banana 3** image generator (`~10–20` image generations per full 4K model for A-pose standardization, chroma layer peeling, and part repairs; or `~6–10` when paired with the optional local CUDA GPU `see-through` V3 backend) alongside Antigravity's live web preview for interactive part & physics editing via chat.
+> - **No `.moc3` Export (Important):** Sadly, Live2dMaker **does not export proprietary Live2D `.moc3` binaries**, so exported folders cannot be loaded directly into VTube Studio as a `.moc3` rig without first rigging the exported PSD in Live2D Cubism Editor.
+> - **How You Stream & Edit Instead:** Every model runs immediately out of the box on Live2dMaker's **built-in offline 4K WebGL2 Studio (`_Studio.html`)** and **Zero-Admin Windows `.exe`** (with local ~6ms MediaPipe webcam tracking, 1-drag true-alpha OBS browser source, and global hotkeys), and also exports a **clean 4K 29-layer `.psd`** (Procreate / Clip Studio Paint / Photoshop / Live2D Cubism Editor compatible) plus standard Cubism JSON metadata (`.model3.json`, `.physics3.json`, `expressions/*.exp3.json`, `_idle.motion3.json`).
 
 ```mermaid
 flowchart LR
