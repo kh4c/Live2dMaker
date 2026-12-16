@@ -18,7 +18,7 @@
 
 <br />
 
-**[Watch / Download Full 1080p60 Showcase Video with Beat-Synced Audio (37.4 MiB)](https://github.com/kh4c/Live2dMaker/releases/download/v1.0-showcase/Live2dMaker_Workflow_Showcase_1080p60.mp4)** · **[Release Page (`v1.0-showcase`)](https://github.com/kh4c/Live2dMaker/releases/tag/v1.0-showcase)** · **[Try a Free Finished Model on BOOTH.pm (0 JPY)](https://ipo42.booth.pm/items/9366591)**
+**[Watch / Download Full 1080p60 Showcase Video with Beat-Synced Audio (37.4 MiB)](https://github.com/kh4c/Live2dMaker/releases/download/v1.0-showcase/Live2dMaker_Workflow_Showcase_1080p60.mp4)** · **[Release Page (`v1.0-showcase`)](https://github.com/kh4c/Live2dMaker/releases/tag/v1.0-showcase)** · **[Try a Free Finished Model on BOOTH.pm (0 JPY)](https://ipo42.booth.pm/items/9366591)** · **[FAQ](#faq)**
 
 </div>
 
@@ -238,3 +238,25 @@ python engine/studio_server.py projects/<slug> --port 8765
 1. Open `projects/<slug>/export/<Name>_live2d_layers.psd` in **Procreate**, **Clip Studio Paint**, or **Photoshop**.
 2. Repaint or refine any layer while keeping the **canvas size** and **layer names** unchanged (do not merge separate rig parts).
 3. Unpack the edited `.psd` back into `projects/<slug>/layers/` (or overwrite individual `layers/*.png` keeping exact dimensions) and re-run `auto_rig.py`, `build_preview.py --max-dim 8192`, and `export_bundle.py`. No re-rigging required.
+
+---
+
+## FAQ
+
+### How is the hair, eye, and mouth layer split done — is it one-shot?
+No, it is not one-shot. After the initial separation, the workflow uses targeted **"surgeon" passes** on each major part (`front bangs`, `side locks`, `solid back hair`, `eyes`, `mouth`, `headwear`). A "surgeon" pass isolates just one messy layer, feeds Nano Banana 3 the standardized 4K base portrait so it re-extracts only that clean part on a flat chroma background (filling in occluded roots or strands behind other layers), and then auto-aligns and defringes it back into the rig. You audit each isolated part and test it live in the web preview, tell the AI in chat which exact piece needs fixing, and clean up any remaining stray pixels with the preview's built-in brush/eraser.
+
+### How do you keep lighting and edges consistent across 10–20 passes without seams when the hair moves?
+Every pass references the exact same standardized 4K front-facing base portrait on a flat chroma green/blue background, followed by gated `phaseCorrelate` pixel alignment, inward-ink edge defringing, and nearest-opaque RGB edge-bleeding (eliminating pale outlines on dark/OBS backgrounds). The main factor is the interactive **"surgeon" audit loop**: move the head and hair around in the live WebGL2 preview, spot any specific piece with a seam or lighting shift, and tell the AI in chat to re-extract and blend just that part until it sits cleanly.
+
+### How many Nano Banana 3 generations does a full 4K model use?
+Usually **~10–20 Nano Banana 3 image generations** per full 4K model (covering A-pose standardization, initial chroma peels, and targeted surgeon repairs), or **~6–10** when paired with the optional local CUDA GPU `see-through` V3 backend.
+
+### Does Live2dMaker export `.moc3` files for VTube Studio?
+Sadly no — Live2dMaker does not export proprietary Live2D `.moc3` binaries. Every model runs immediately out of the box in the bundled offline 4K WebGL2 Studio (`_Studio.html`) and Zero-Admin Windows `.exe` (with ~6ms local MediaPipe webcam tracking, 1-drag true-alpha OBS browser source, and global hotkeys). It also exports a clean 4K 29-layer `.psd` and standard Cubism JSON metadata if you want to import and finish a `.moc3` rig inside Live2D Cubism Editor.
+
+### Do you plan to add ComfyUI support?
+Not planned right now. The pipeline is specifically built around Antigravity's interactive chat + live web preview loop so you can inspect parts moving in real time and ask the AI to do targeted surgeon fixes with Nano Banana 3. All extraction scripts, rig code, and the WebGL2 viewer are MIT-licensed if anyone wants to wrap them into ComfyUI nodes.
+
+### Can I test a finished model without installing anything?
+Yes — you can download the complete **DeepSeekMaid** 4K pack (`.exe` + offline 4K `_Studio.html` + 4K 29-layer `.psd` + 4-language PDF guide) for **free (0 JPY, optional donation only)** on **[BOOTH.pm](https://ipo42.booth.pm/items/9366591)**.
