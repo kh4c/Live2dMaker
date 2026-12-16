@@ -18,21 +18,52 @@ Guide the user through turning **any** input (text idea, reference, or finished 
 Verify Python has `PIL`, `numpy`, `cv2`, and `scipy` (plus `mediapipe` for optional local 468-landmark camera tracking, and CUDA PyTorch + `third_party/see-through` if using the optional `see-through` V3 backend). Create:
 `projects/<slug>/{input,standardized,peels,layers,rig,export}` (plus `seethrough/` when using Path B).
 
-## Mandatory Human-Confirmed Checkpoints (NEVER Auto-Proceed Past a Checkpoint!)
-When building any new character model, **ALWAYS STOP at every checkpoint below**, show the user the visual audit images (embedded or linked clearly in chat), summarize key decisions/options, and **wait for explicit user confirmation ("continue", "ok", "move on", or requested fixes)** before executing the next phase:
+## Interactive Stage-by-Stage UX & Mandatory Human Checkpoints (NEVER Auto-Proceed!)
+This skill is designed for beginners and artists alike. **NEVER run multiple stages blindly or burn Nano Banana 3 quota without checking in.** At every checkpoint below:
+1. Show the visual audit image(s) first (linked clearly in chat) with a short 2–3 line plain-English summary (avoid jargon walls).
+2. Call `ask_question` with concise multiple-choice actions (putting the recommended next step first with `(Recommended)`) so the user can proceed with one click, request a targeted **"surgeon" fix** on a specific part, or stop once they have what they need.
+3. Wait for the user's answer before running the next stage. Never auto-build commercial BOOTH packs, showcase videos, or OBS stream layouts unless the user explicitly selects them at **Checkpoint 0** or **Checkpoint 4**.
 
-1. **Checkpoint 1 — Standardized A-Pose Anchor, Proportions & 5-Finger Hand Gate** *(STOP before 4K upscale & layer extraction)*:
-   - Show the DeepSeekMaid-anchored symmetrical A-pose side-by-side against `engine/templates/deepseek_apose_anchor.jpg`, the horizontal-flip symmetry overlay, and 2x zoomed crops of BOTH hands verifying exact 5 anatomical fingers per hand.
-   - Confirm character name/slug, eye openness/vibe, and toggleable accessories/props (e.g. veil, horns, hat, slung weapon/bag).
-2. **Checkpoint 2 — Isolated 4K Layer Extraction & 6-Hero-Part Audit** *(STOP before `auto_rig.py`)*:
-   - Show `layers/contact_sheet_audit.png` (isolated on dark checkerboard), `layers/front_hair_zoom_audit.png`, `layers/recomposed_check.png`, collar/neck opening zoom, and `layers/hair_tip_diff_audit.png` (`>= 99.6%`).
-   - Confirm every hero part (bangs, extended-root side locks, solid back hair, round 360-degree irises, lashes/brows, unbroken headwear/props, zero white halos) before rigging.
-3. **Checkpoint 3 — Live 4K Interactive Studio Preview, QA Matrix & Optional Hand-Paint / Color & Depth Polish** *(STOP before baking final `.exe` / `.html` / `.psd` / PDF)*:
-   - Show the 5-pass QA contact sheet (Front, 3/4 Left/Right, `Happy (^ ^)`, `Wide-Eyed`, `50%` full-body feet, `Alignment Ruler`) AND offer to open the live browser Studio (`http://127.0.0.1:8765/`) so the user can test motion, hand-paint any layers, and tune `Color & Depth`.
-   - Wait for explicit sign-off (and bake any `layers/*.png` + `tuning.visuals` edits) before building the commercial release bundle.
-4. **Checkpoint 4 — Commercial Release Pack, BOOTH Gallery & Showcase Videos** *(STOP before any online publishing)*:
-   - Show verified 5-file release ZIP, PDF QA grid, BOOTH gallery (`00..09`), pricing/copy, and 16:9 + 9:16 video storyboards.
-   - Wait for explicit user confirmation before uploading or publishing on YouTube / BOOTH / X / Instagram.
+### Checkpoint 0 — Kickoff & Scope Picker *(BEFORE generating any image)*
+After inspecting the user's input (text idea, sketch, or finished drawing) and checking whether local CUDA `see-through` V3 is installed, call `ask_question` to lock in:
+- **Framing:** `Upper-body VTuber bust (Recommended, fastest)` / `Full-body (preserve shoes & feet when zoomed out)`
+- **Layer Extraction Backend:** `Nano Banana 3 chroma peels — Zero GPU (Recommended)` *(or mark Hybrid CUDA `see-through` V3 `(Recommended)` if detected locally)* / `Hybrid local CUDA see-through V3 + Nano Banana surgeon`
+- **Target Output Scope:** `4K Interactive Studio + 4K Layered PSD (Recommended)` / `Full Streamer Pack (Studio + Windows .exe + OBS Stream Layouts)` / `Commercial Launch Pack (Studio + .exe + Showcase Videos + BOOTH Gallery)`
+
+### Checkpoint 1 — Standardized A-Pose Anchor, Proportions & 5-Finger Gate *(STOP before 4K upscale & layer extraction)*
+- Show the DeepSeekMaid-anchored symmetrical A-pose side-by-side against `engine/templates/deepseek_apose_anchor.jpg`, the horizontal-flip symmetry overlay, and 2x zoomed crops of BOTH hands verifying 5 clean anatomical fingers per hand.
+- Call `ask_question`:
+  - `Looks great — upscale to 4K and extract layers (Recommended)`
+  - `Regenerate A-pose (tweak hair, eyes, outfit, or hands)`
+  - `Add or change a toggleable accessory/prop first (hat, veil, horns, halo, ears)`
+
+### Checkpoint 2 — Isolated 4K Layer Audit & Targeted "Surgeon" Picker *(STOP before `auto_rig.py`)*
+- Show `layers/contact_sheet_audit.png` (isolated on dark checkerboard), `layers/front_hair_zoom_audit.png`, `layers/recomposed_check.png`, collar/neck opening zoom, and `layers/hair_tip_diff_audit.png` (`>= 99.6%`).
+- Call `ask_question` (`is_multi_select: true`) so the user can approve or point directly to any part that needs a targeted **"surgeon" pass** (isolating that one broken piece on a flat chroma background using the 4K base image, re-extracting hidden strands/roots, auto-aligning, and defringing):
+  - `All parts look clean — run 4K Auto-Rig & build live Studio preview (Recommended)`
+  - `Run Surgeon on Front Bangs / Side Locks`
+  - `Run Surgeon on Solid Back Hair`
+  - `Run Surgeon on Eyes / Lashes / Brows or Mouth`
+  - `Run Surgeon on Collar / Neck / Headwear / Accessories`
+
+### Checkpoint 3 — Live 4K Interactive Studio Review & Polish Menu *(STOP before final packaging or add-ons)*
+- Show the 5-pass QA contact sheet (Front, 3/4 Left/Right, `Happy (^ ^)`, `Wide-Eyed`, `50%` full-body feet, `Alignment Ruler`) AND provide the live browser Studio link (`http://127.0.0.1:8765/`) so the user can move the head/hair around, spot any seam in motion, hand-paint stray pixels, or adjust `Color & Depth`.
+- Call `ask_question`:
+  - `Looks great — bake edits and export final 4K Studio + PSD (Recommended)`
+  - `I want to hand-paint layers or tune Color & Depth in the browser Studio first`
+  - `Run Surgeon fix on a part that looks off while moving`
+  - `Tune physics, face warp, or part offsets in chat`
+  - `Add custom expression overlays or props (star/heart eyes, tears, mic, console)`
+- Always bake any edited `layers/*.png` and `Color & Depth` (`tuning.visuals`) before final exports.
+
+### Checkpoint 4 — Optional Add-Ons & Publishing Gate *(STOP before videos, stream layouts, or any upload)*
+- Once the rigged 4K model is signed off, call `ask_question` (`is_multi_select: true`) to ask what (if anything) the user wants next:
+  - `Done for now — keep my 4K Studio & PSD (Recommended)`
+  - `Build Zero-Admin Windows .exe + 4-Language PDF User Guide`
+  - `Generate 4-Theme Color-Matched OBS Stream Layouts & Live Vibe Check`
+  - `Render 16:9 & 9:16 Beat-Synced Halftone Showcase Videos`
+  - `Prepare 2-Tier BOOTH.pm Gallery & Launch Pack`
+- Before any online publishing (YouTube / BOOTH / X / Instagram), show verified ZIPs, PDF QA grid, gallery slides, copy, and video storyboards, and wait for explicit final confirmation.
 
 ## Step-by-Step Pipeline
 
