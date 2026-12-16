@@ -19,7 +19,7 @@ Verify Python has `PIL`, `numpy`, `cv2`, and `scipy` (plus `mediapipe` for optio
 `projects/<slug>/{input,standardized,peels,layers,rig,export}` (plus `seethrough/` when using Path B).
 
 ## Interactive Stage-by-Stage UX & Mandatory Human Checkpoints (NEVER Auto-Proceed!)
-This skill is designed for beginners and artists alike. **NEVER run multiple stages blindly or burn Nano Banana 3 quota without checking in.** At every checkpoint below:
+**This is NOT a "1-click and done" pipeline** — it is an **interactive, human-in-the-loop studio workflow** where high quality comes from inspecting each stage together, running targeted **"surgeon"** passes on messy layers (hair, eyes, mouth, collar), testing motion in the live web preview, and optionally touching up stray pixels with the built-in painter. **NEVER run multiple stages blindly or burn Nano Banana 3 quota without checking in.** At every checkpoint below:
 1. Show the visual audit image(s) first (linked clearly in chat) with a short 2–3 line plain-English summary (avoid jargon walls).
 2. Call `ask_question` with concise multiple-choice actions (putting the recommended next step first with `(Recommended)`) so the user can proceed with one click, request a targeted **"surgeon" fix** on a specific part, or stop once they have what they need.
 3. Wait for the user's answer before running the next stage. Never auto-build commercial BOOTH packs, showcase videos, or OBS stream layouts unless the user explicitly selects them at **Checkpoint 0** or **Checkpoint 4**.
